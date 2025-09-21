@@ -1,0 +1,102 @@
+<?php
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    /**
+     * Créer la table sheet_prices avec contrainte unique simple sur material_id + thickness_mm
+     * Cette contrainte empêche d'avoir plusieurs prix pour la même combinaison matériau/épaisseur
+     */
+    public function up(): void
+    {
+        // Schema::create('sheet_prices', function (Blueprint $table) {
+        //     $table->id();
+            
+        //     // Relation avec materials - suppression en cascade
+        //     $table->foreignId('material_id')->constrained('materials')->onDelete('cascade');
+            
+        //     // Caractéristiques du prix
+        //     $table->decimal('thickness_mm', 10, 1)->comment('Épaisseur en millimètres');
+        //     $table->decimal('unit_price', 20, 2)->comment('Prix unitaire feuille 1m×2m en FCFA HT');
+        //     $table->boolean('active')->default(true)->comment('Prix actif/valide');
+            
+        //     // Dates d'effectivité (gardées pour l'historique mais non utilisées dans les contraintes)
+        //     $table->date('effective_from')->default(now())->comment('Date d\'entrée en vigueur');
+        //     $table->date('effective_until')->nullable()->comment('Date de fin de validité');
+            
+        //     // Informations supplémentaires
+        //     $table->text('notes')->nullable()->comment('Notes sur ce prix');
+        //     // $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('cascade');
+        //     $table->timestamps();
+
+        //     // ===== CONTRAINTES =====
+            
+        //     // CONTRAINTE PRINCIPALE : Un seul prix par combinaison matériau + épaisseur
+        //     // Cette contrainte empêche totalement les doublons, peu importe le statut actif ou les dates
+        //     $table->unique(['material_id', 'thickness_mm'], 'sheet_prices_unique_combination');
+
+        //     // ===== INDEX POUR PERFORMANCE =====
+            
+        //     // Index pour recherche rapide par matériau et épaisseur avec statut actif
+        //     $table->index(['material_id', 'thickness_mm', 'active'], 'sheet_prices_lookup_idx');
+            
+        //     // Index pour les requêtes de validité par date (si utilisées plus tard)
+        //     $table->index(['active', 'effective_from', 'effective_until'], 'sheet_prices_validity_idx');
+            
+        //     // Index pour recherche par épaisseur seule
+        //     $table->index('thickness_mm', 'sheet_prices_thickness_idx');
+            
+        //     // Index pour recherche par statut actif (requêtes fréquentes)
+        //     $table->index('active', 'sheet_prices_active_idx');
+        // });
+
+
+        Schema::create('sheet_prices', function (Blueprint $table) {
+            // Structure de base
+            $table->id();
+            
+            // Clés étrangères
+            $table->foreignId('material_id')
+                  ->constrained()
+                  ->onDelete('cascade');
+                  
+            $table->foreignId('size_id')
+                  ->constrained('sheet_sizes')
+                  ->onDelete('cascade');
+            
+            // Données techniques
+            $table->decimal('thickness_mm', 10, 1);
+            $table->decimal('unit_price', 20, 2);
+            
+            // Métadonnées
+            $table->boolean('active')->default(true);
+            $table->date('effective_from')->default(now());
+            $table->date('effective_until')->nullable();
+            $table->text('notes')->nullable();
+            $table->timestamps();
+
+            // Contrainte d'unicité (matériau + épaisseur + taille)
+            $table->unique(['material_id', 'thickness_mm', 'size_id']);
+            
+            // Index pour performances
+            $table->index(['material_id', 'active']);
+            $table->index(['thickness_mm', 'active']);
+        });
+
+
+        // Commentaire descriptif de la table
+        DB::statement("ALTER TABLE sheet_prices COMMENT = 'Prix des feuilles par matériau et épaisseur - Un seul prix par combinaison (format standard 1m×2m)'");
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('sheet_prices');
+    }
+};

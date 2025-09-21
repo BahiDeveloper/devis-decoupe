@@ -1,0 +1,27 @@
+/* Styles optimisés spécifiques à l'auth */
+.auth-container {
+    @apply min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800;
+}
+
+.auth-card {
+    @apply bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl;
+    backdrop-filter: blur(8px); /* Plus léger que 16px */
+}
+
+.auth-input {
+    @apply w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg 
+           bg-white dark:bg-gray-700 text-gray-900 dark:text-white
+           focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+           transition-colors duration-150; /* Plus rapide */
+}
+
+.auth-button {
+    @apply w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 
+           hover:from-blue-700 hover:to-indigo-700 text-white font-medium rounded-lg
+           transition-all duration-150 transform hover:scale-[1.02]; /* Micro-animation */
+}
+
+/* Animation subtile d'apparition */
+.fade-in-fast {
+    @apply animate-fade-in;
+}

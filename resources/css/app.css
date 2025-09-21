@@ -1,0 +1,319 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import './components/auth.css';
+
+@import './components/notification.css';
+
+/* ================================
+   FIX FOUC - X-CLOAK RULE
+   ================================ */
+[x-cloak] { 
+    display: none !important; 
+}
+
+/* ================================
+   VARIABLES CSS DYM MANUFACTURE
+   ================================ */
+
+:root {
+    /* Palette couleurs principales */
+    --dym-primary: #1E40AF;        /* blue-800 */
+    --dym-primary-light: #3B82F6;  /* blue-500 */
+    --dym-primary-dark: #1E3A8A;   /* blue-900 */
+    
+    /* Couleurs secondaires */
+    --dym-secondary: #64748B;      /* slate-500 */
+    --dym-success: #059669;        /* emerald-600 */
+    --dym-warning: #D97706;        /* amber-600 */
+    --dym-error: #DC2626;          /* red-600 */
+    
+    /* Backgrounds */
+    --dym-bg-primary: #FFFFFF;
+    --dym-bg-secondary: #F8FAFC;   /* slate-50 */
+    --dym-bg-tertiary: #F1F5F9;    /* slate-100 */
+    
+    /* Texte */
+    --dym-text-primary: #0F172A;    /* slate-900 */
+    --dym-text-secondary: #475569;  /* slate-600 */
+    --dym-text-muted: #94A3B8;      /* slate-400 */
+    
+    /* Borders */
+    --dym-border-light: #E2E8F0;    /* slate-200 */
+    --dym-border-medium: #CBD5E1;   /* slate-300 */
+    
+    /* Shadows */
+    --dym-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --dym-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --dym-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    
+    /* Radius */
+    --dym-radius-sm: 0.375rem;   /* 6px */
+    --dym-radius-md: 0.5rem;     /* 8px */
+    --dym-radius-lg: 0.75rem;    /* 12px */
+}
+
+/* ================================
+   DARK MODE VARIABLES
+   ================================ */
+
+.dark {
+    --dym-bg-primary: #0F172A;      /* slate-900 */
+    --dym-bg-secondary: #1E293B;    /* slate-800 */
+    --dym-bg-tertiary: #334155;     /* slate-700 */
+    
+    --dym-text-primary: #F8FAFC;    /* slate-50 */
+    --dym-text-secondary: #CBD5E1;  /* slate-300 */
+    --dym-text-muted: #64748B;      /* slate-500 */
+    
+    --dym-border-light: #374151;    /* gray-700 */
+    --dym-border-medium: #4B5563;   /* gray-600 */
+}
+
+/* ================================
+   BASE STYLES
+   ================================ */
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--dym-bg-secondary);
+    color: var(--dym-text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================
+   COMPONENTS STYLES OPTIMISÉS
+   ================================ */
+
+/* Sidebar - Laissons Alpine.js gérer les transitions */
+.dym-sidebar {
+    background-color: var(--dym-bg-primary);
+    border-right: 1px solid var(--dym-border-light);
+    box-shadow: var(--dym-shadow-md);
+    /* Suppression des transforms qui interfèrent avec Alpine.js */
+}
+
+/* Navigation items - Optimisés avec will-change */
+.dym-nav-item {
+    @apply flex items-center px-3 py-2.5 text-sm font-medium rounded-lg;
+    color: var(--dym-text-secondary);
+    transition: all 0.15s ease-in-out; /* Transition plus rapide */
+    will-change: background-color, color; /* Optimisation GPU */
+}
+
+.dym-nav-item:hover {
+    background-color: var(--dym-bg-tertiary);
+    color: var(--dym-text-primary);
+}
+
+.dym-nav-item.active {
+    background-color: var(--dym-primary);
+    color: white;
+    box-shadow: var(--dym-shadow-sm);
+}
+
+.dym-nav-item.active .dym-nav-icon {
+    color: white;
+}
+
+/* Icons - Optimisés */
+.dym-nav-icon {
+    @apply w-5 h-5 mr-3 flex-shrink-0;
+    color: var(--dym-text-muted);
+    transition: color 0.15s ease-in-out;
+    will-change: color;
+}
+
+/* Header */
+.dym-header {
+    background-color: var(--dym-bg-primary);
+    border-bottom: 1px solid var(--dym-border-light);
+    box-shadow: var(--dym-shadow-sm);
+}
+
+/* Cards - Optimisés */
+.dym-card {
+    background-color: var(--dym-bg-primary);
+    border: 1px solid var(--dym-border-light);
+    border-radius: var(--dym-radius-lg);
+    box-shadow: var(--dym-shadow-sm);
+}
+
+.dym-card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--dym-border-light);
+}
+
+.dym-card-body {
+    padding: 1.5rem;
+}
+
+/* Buttons - Optimisés */
+.dym-btn-primary {
+    @apply inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg;
+    background-color: var(--dym-primary);
+    color: white;
+    border: 1px solid var(--dym-primary);
+    transition: all 0.15s ease-in-out;
+    will-change: background-color, transform, box-shadow;
+}
+
+.dym-btn-primary:hover {
+    background-color: var(--dym-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--dym-shadow-md);
+}
+
+.dym-btn-secondary {
+    @apply inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg;
+    background-color: var(--dym-bg-primary);
+    color: var(--dym-text-primary);
+    border: 1px solid var(--dym-border-medium);
+    transition: all 0.15s ease-in-out;
+    will-change: background-color, border-color;
+}
+
+.dym-btn-secondary:hover {
+    background-color: var(--dym-bg-tertiary);
+    border-color: var(--dym-primary);
+}
+
+/* ================================
+   UTILITY CLASSES
+   ================================ */
+
+.dym-text-primary { color: var(--dym-text-primary); }
+.dym-text-secondary { color: var(--dym-text-secondary); }
+.dym-text-muted { color: var(--dym-text-muted); }
+
+.dym-bg-primary { background-color: var(--dym-bg-primary); }
+.dym-bg-secondary { background-color: var(--dym-bg-secondary); }
+.dym-bg-tertiary { background-color: var(--dym-bg-tertiary); }
+
+.dym-border { border-color: var(--dym-border-light); }
+.dym-border-medium { border-color: var(--dym-border-medium); }
+
+/* ================================
+   SCROLLBAR CUSTOM OPTIMISÉ
+   ================================ */
+
+.dym-scrollbar {
+    /* Scrollbar optimisée pour performance */
+    scrollbar-width: thin;
+    scrollbar-color: var(--dym-text-muted) var(--dym-bg-tertiary);
+}
+
+.dym-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.dym-scrollbar::-webkit-scrollbar-track {
+    background: var(--dym-bg-tertiary);
+    border-radius: 3px;
+}
+
+.dym-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--dym-text-muted);
+    border-radius: 3px;
+    transition: background-color 0.15s ease;
+}
+
+.dym-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--dym-text-secondary);
+}
+
+/* ================================
+   ANIMATIONS OPTIMISÉES
+   ================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.dym-fade-in {
+    animation: fadeIn 0.2s ease-out; /* Plus rapide */
+}
+
+.dym-slide-in {
+    animation: slideIn 0.2s ease-out; /* Plus rapide */
+}
+
+/* ================================
+   RESPONSIVE - ALPINE.JS COMPATIBLE
+   ================================ */
+
+/* SUPPRESSION des styles qui interfèrent avec Alpine.js */
+/* Plus de transform forcés sur mobile */
+
+/* ================================
+   LOADING STATES OPTIMISÉS
+   ================================ */
+
+.dym-loading {
+    @apply animate-pulse;
+}
+
+.dym-skeleton {
+    background: linear-gradient(90deg, var(--dym-bg-tertiary) 25%, transparent 50%, var(--dym-bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.2s infinite; /* Plus rapide */
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ================================
+   FOCUS STATES OPTIMISÉS
+   ================================ */
+
+.dym-focus {
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    --tw-ring-color: var(--dym-primary);
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+/* ================================
+   PERFORMANCE OPTIMIZATIONS
+   ================================ */
+
+/* Optimisation GPU pour les éléments animés */
+.dym-sidebar,
+.dym-nav-item,
+.dym-btn-primary,
+.dym-btn-secondary {
+    transform: translateZ(0); /* Force GPU layer */
+}
+
+/* Préchargement des fonts critiques */
+.font-preload {
+    font-display: swap;
+}
+
+/* ================================
+   PRINT STYLES
+   ================================ */
+
+@media print {
+    .dym-sidebar,
+    .dym-header,
+    [data-no-print] {
+        display: none !important;
+    }
+    
+    .dym-card {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}

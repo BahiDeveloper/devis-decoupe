@@ -1,0 +1,37 @@
+{
+  "_vendor-Diypfu1x.js": {
+    "file": "assets/vendor-Diypfu1x.js",
+    "name": "vendor"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-B9zIrcTd.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/components/wizard.css": {
+    "file": "assets/wizard-Gh4eoLXr.css",
+    "src": "resources/css/components/wizard.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DyGYTLHI.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-Diypfu1x.js"
+    ]
+  },
+  "resources/js/components/material-wizard.js": {
+    "file": "assets/material-wizard-gAY4Cx54.js",
+    "name": "material-wizard",
+    "src": "resources/js/components/material-wizard.js",
+    "isEntry": true
+  },
+  "resources/js/sheet-prices-index.js": {
+    "file": "assets/sheet-prices-index-HWrYsWaG.js",
+    "name": "sheet-prices-index",
+    "src": "resources/js/sheet-prices-index.js",
+    "isEntry": true
+  }
+}
